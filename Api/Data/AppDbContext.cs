@@ -1,3 +1,4 @@
+using Api.Model;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
@@ -11,11 +12,14 @@ namespace Api.Data
         {
             
         }
+
+        public DbSet<AppUser> Users{get; set;}
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-{
-    base.OnConfiguring(optionsBuilder);
-    optionsBuilder.ConfigureWarnings(warnings =>
-      warnings.Ignore(RelationalEventId.PendingModelChangesWarning));
-}
+        {
+            base.OnConfiguring(optionsBuilder);
+            optionsBuilder.ConfigureWarnings(warnings =>
+            warnings.Ignore(RelationalEventId.PendingModelChangesWarning));
+        }
     }
 }
