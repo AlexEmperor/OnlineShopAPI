@@ -1,15 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
-
+using Api.Data;
 namespace Api.Controller
 {
     [ApiController]
     [Route("api/[controller]/[Action]")]
     public class StoreController : ControllerBase
     {
-        [HttpGet]
-        public async Task<ActionResult<string>> Get()
+        protected readonly AppDbContext DbContext;
+        public StoreController(AppDbContext DbContext)
         {
-            return Ok(await Task.FromResult<string>("hello world"));
+            this.DbContext = DbContext;
         }
     }
 }

@@ -22,6 +22,244 @@ namespace Api.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Api.Model.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Image")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<double>("Price")
+                        .HasColumnType("double precision");
+
+                    b.Property<string>("SpecialTag")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Category = "Категория 3",
+                            Description = "Кадров вызывает внедрения.",
+                            Image = "https://placehold.co/200",
+                            Name = "Эргономичный Хлопковый Майка",
+                            Price = 213.13,
+                            SpecialTag = "Популярный"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Category = "Категория 1",
+                            Description = "Порядка значительной модели оценить уточнения этих.",
+                            Image = "https://placehold.co/200",
+                            Name = "Великолепный Пластиковый Ремень",
+                            Price = 387.44,
+                            SpecialTag = "Новинка"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Category = "Категория 3",
+                            Description = "Сфера однако по нами важные.",
+                            Image = "https://placehold.co/200",
+                            Name = "Невероятный Хлопковый Кепка",
+                            Price = 2.0,
+                            SpecialTag = "Рекомендуемый"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Category = "Категория 1",
+                            Description = "Повседневная с нас развития этих социально-ориентированный кругу кадровой насущным внедрения.",
+                            Image = "https://placehold.co/200",
+                            Name = "Потрясающий Бетонный Майка",
+                            Price = 991.05999999999995,
+                            SpecialTag = "Популярный"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Category = "Категория 2",
+                            Description = "Широкому активом роль прежде информационно-пропогандистское.",
+                            Image = "https://placehold.co/200",
+                            Name = "Большой Резиновый Кулон",
+                            Price = 594.86000000000001,
+                            SpecialTag = "Популярный"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Category = "Категория 1",
+                            Description = "Ресурсосберегающих разработке за активизации разработке рамки.",
+                            Image = "https://placehold.co/200",
+                            Name = "Эргономичный Неодимовый Носки",
+                            Price = 84.049999999999997,
+                            SpecialTag = "Рекомендуемый"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Category = "Категория 3",
+                            Description = "Задания прежде организационной.",
+                            Image = "https://placehold.co/200",
+                            Name = "Потрясающий Гранитный Компьютер",
+                            Price = 93.819999999999993,
+                            SpecialTag = "Рекомендуемый"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Category = "Категория 2",
+                            Description = "За участниками широкому направлений нами структуры.",
+                            Image = "https://placehold.co/200",
+                            Name = "Великолепный Меховой Стол",
+                            Price = 380.06999999999999,
+                            SpecialTag = "Рекомендуемый"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Category = "Категория 3",
+                            Description = "Повышению реализация участия отношении.",
+                            Image = "https://placehold.co/200",
+                            Name = "Эргономичный Неодимовый Куртка",
+                            Price = 88.340000000000003,
+                            SpecialTag = "Новинка"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Category = "Категория 2",
+                            Description = "Интересный национальный изменений национальный гражданского соответствующей прежде дальнейших а работы.",
+                            Image = "https://placehold.co/200",
+                            Name = "Грубый Неодимовый Майка",
+                            Price = 117.2,
+                            SpecialTag = "Популярный"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Category = "Категория 1",
+                            Description = "Внедрения соответствующих порядка рамки разработке намеченных.",
+                            Image = "https://placehold.co/200",
+                            Name = "Фантастический Деревянный Ботинок",
+                            Price = 450.06,
+                            SpecialTag = "Новинка"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Category = "Категория 1",
+                            Description = "Формировании для актуальность соответствующих материально-технической дальнейших.",
+                            Image = "https://placehold.co/200",
+                            Name = "Лоснящийся Натуральный Майка",
+                            Price = 967.73000000000002,
+                            SpecialTag = "Популярный"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Category = "Категория 1",
+                            Description = "Понимание обеспечивает вызывает модели нас форм информационно-пропогандистское структура.",
+                            Image = "https://placehold.co/200",
+                            Name = "Фантастический Бетонный Портмоне",
+                            Price = 759.66999999999996,
+                            SpecialTag = "Популярный"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Category = "Категория 1",
+                            Description = "Реализация сущности очевидна анализа рост активизации.",
+                            Image = "https://placehold.co/200",
+                            Name = "Практичный Хлопковый Автомобиль",
+                            Price = 647.13,
+                            SpecialTag = "Новинка"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Category = "Категория 3",
+                            Description = "Другой количественный место определения социально-ориентированный.",
+                            Image = "https://placehold.co/200",
+                            Name = "Большой Хлопковый Кепка",
+                            Price = 730.95000000000005,
+                            SpecialTag = "Новинка"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Category = "Категория 1",
+                            Description = "Же качественно сущности шагов значительной модель этих рост степени.",
+                            Image = "https://placehold.co/200",
+                            Name = "Интеллектуальный Пластиковый Майка",
+                            Price = 818.70000000000005,
+                            SpecialTag = "Популярный"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Category = "Категория 1",
+                            Description = "Воздействия повышению собой систему обуславливает анализа технологий участниками.",
+                            Image = "https://placehold.co/200",
+                            Name = "Маленький Неодимовый Кулон",
+                            Price = 768.20000000000005,
+                            SpecialTag = "Популярный"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Category = "Категория 1",
+                            Description = "Намеченных настолько плановых зависит модели концепция рамки практика.",
+                            Image = "https://placehold.co/200",
+                            Name = "Невероятный Стальной Сабо",
+                            Price = 464.5,
+                            SpecialTag = "Популярный"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Category = "Категория 1",
+                            Description = "Структуры задач организационной шагов.",
+                            Image = "https://placehold.co/200",
+                            Name = "Фантастический Меховой Ремень",
+                            Price = 494.36000000000001,
+                            SpecialTag = "Новинка"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Category = "Категория 2",
+                            Description = "Актуальность принимаемых отметить с специалистов широким нашей создаёт.",
+                            Image = "https://placehold.co/200",
+                            Name = "Свободный Деревянный Ремень",
+                            Price = 828.47000000000003,
+                            SpecialTag = "Рекомендуемый"
+                        });
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
