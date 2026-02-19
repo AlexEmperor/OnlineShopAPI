@@ -8,7 +8,8 @@ builder.Services.AddSwaggerGen();
 
 builder.Services.AddPostgreSqlDbCpntext(builder.Configuration);
 builder.Services.AddPostgreSqlIdentityContext();
-
+builder.Services.AddConfigureIdentityOptions();
+builder.Services.AddJwtTokenGenerator();
 
 var app = builder.Build();
 app.MapControllers();
@@ -20,5 +21,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+await app.Services.InitializeRoleAsync();
 
 app.Run();
