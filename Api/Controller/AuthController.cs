@@ -6,6 +6,7 @@ using Api.ModelDto;
 using System.Net;
 using Microsoft.EntityFrameworkCore;
 using Api.Common;
+using Api.Service;
 
 namespace Api.Controller
 {
@@ -13,13 +14,16 @@ namespace Api.Controller
     {
         private readonly UserManager<AppUser> userManager;
         private readonly RoleManager<IdentityRole> roleManager;
+        private readonly JwtTokenGenerator jwtTokenGenerator;
+
         public AuthController(AppDbContext DbContext,
          UserManager<AppUser> userManager,
-         RoleManager<IdentityRole> roleManager) 
+         RoleManager<IdentityRole> roleManager, JwtTokenGenerator jwtTokenGenerator) 
         : base(DbContext)
         {
             this.userManager = userManager;
             this.roleManager = roleManager;
+            this.jwtTokenGenerator = jwtTokenGenerator;
         }
 
         [HttpPost]
@@ -84,6 +88,37 @@ namespace Api.Controller
                 });    
         }
 
+        [HttpPost]
+        public async Task<ActionResult<ResponseServer>> Login(
+            [FromBody] LoginRequestDto loginRequestDto)
+        {
+            var userFromDb = await DbContext.AppUsers
+            .FirstOrDefaultAsync(u => u.Email.ToLower() == 
+            loginRequestDto.Email.ToLower());
 
+            if (userFromDb == null 
+            || !await userManager.CheckPasswordAsync(userFromDb, loginRequestDto.Password))
+            {
+                return BadRequest(new ResponseServer
+                {
+                    IsSuccess = false,
+                    StatusCode = HttpStatusCode.BadRequest,
+                    ErrorMessages = {"Такого пользователя нет"}
+                });
+            }
+
+            var roles = await userManager.GetRolesAsync(userFromDb);
+            var token = jwtTokenGenerator.GenerateJwtToken(userFromDb, roles);
+
+            return Ok(new ResponseServer
+            {
+                StatusCode = HttpStatusCode.OK,
+                Result = new LoginResponseDto
+                {
+                    Email= userFromDb.Email,
+                    Token = token,
+                }
+            });
+        }
     }
 }
