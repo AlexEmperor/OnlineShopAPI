@@ -13,6 +13,7 @@ builder.Services.AddJwtTokenGenerator();
 builder.Services.AddAutentificationConfig(builder.Configuration);
 builder.Services.AddCors();
 builder.Services.AddShoppingCartService();
+builder.Services.AddOrdersService();
 
 var app = builder.Build();
 app.MapControllers();
