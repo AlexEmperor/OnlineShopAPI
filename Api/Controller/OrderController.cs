@@ -3,6 +3,7 @@ using Api.Model;
 using Api.ModelDto;
 using Api.Service;
 using Microsoft.AspNetCore.Mvc;
+using System.Net;
 
 namespace Api.Controller
 {
@@ -66,7 +67,7 @@ namespace Api.Controller
 
             try
             {
-                var orderHeader = await ordersService.GetOrderById(id);
+                var orderHeader = await ordersService.GetOrderByIdAsync(id);
 
                 return orderHeader == null
                     ? (ActionResult<ResponseServer>)NotFound(new ResponseServer
@@ -94,5 +95,62 @@ namespace Api.Controller
             }
 
         }
+
+        [HttpGet]
+        public async Task<ActionResult<ResponseServer>> GetOrdersByUserId(string userId)
+        {
+            try
+            {
+                var orderHeader = await ordersService.GetOrderByUserIdAsync(userId);
+                return Ok(new ResponseServer
+                {
+                    StatusCode = System.Net.HttpStatusCode.OK,
+                    Result = orderHeader
+                });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode((int)HttpStatusCode.InternalServerError, new ResponseServer
+                {
+                    IsSuccess = false,
+                    StatusCode = System.Net.HttpStatusCode.InternalServerError,
+                    ErrorMessages = { "При обработке возникла проблема", ex.Message }
+                });
+            }
+        }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<ResponseServer>> UpdateOrderHeader(int id,
+            [FromBody] OrderHeaderUpdateDto orderHeaderUpdateDto)
+        {
+            try
+            {
+                var success = await ordersService.UpdateOrderHeaderAsync(id, orderHeaderUpdateDto);
+
+                return !success
+                    ? (ActionResult<ResponseServer>)BadRequest(new ResponseServer
+                    {
+                        IsSuccess = false,
+                        StatusCode = System.Net.HttpStatusCode.BadRequest,
+                        ErrorMessages = { "Обновление пошло не по плану" }
+                    })
+                    : (ActionResult<ResponseServer>)Ok(new ResponseServer
+                    {
+                        StatusCode = System.Net.HttpStatusCode.OK,
+                        Result = new { Success = true, Message = "Всё ообновлено" }
+                    });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode((int)HttpStatusCode.InternalServerError, new ResponseServer
+                {
+                    IsSuccess = false,
+                    StatusCode = System.Net.HttpStatusCode.InternalServerError,
+                    ErrorMessages = { "При обновлении возникла проблема", ex.Message }
+                });
+            }
+        }
+
+
     }
 }

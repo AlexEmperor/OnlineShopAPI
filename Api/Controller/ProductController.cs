@@ -1,22 +1,22 @@
 using Api.Data;
 using Api.Model;
 using Api.ModelDto;
-using System.Net;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Net;
 
 namespace Api.Controller
 {
     public class ProductController : StoreController
     {
         public ProductController(AppDbContext DbContext)
-        :base(DbContext)
-        {}
+        : base(DbContext)
+        { }
 
         [HttpGet]
         public async Task<IActionResult> GetProducts()
         {
-            
+
             return Ok(new ResponseServer
             {
                 StatusCode = HttpStatusCode.OK,
@@ -33,31 +33,26 @@ namespace Api.Controller
                 {
                     StatusCode = HttpStatusCode.BadRequest,
                     IsSuccess = false,
-                    ErrorMessages = {"Неверный id"}
+                    ErrorMessages = { "Неверный id" }
                 });
             }
 
             var product = await DbContext.Products
             .FirstOrDefaultAsync(x => x.Id == id);
-           
-            if (product == null)
-            {
-                return NotFound(new ResponseServer
+
+            return product == null
+                ? NotFound(new ResponseServer
                 {
                     StatusCode = HttpStatusCode.NotFound,
                     IsSuccess = false,
-                    ErrorMessages = 
+                    ErrorMessages =
                     {"Продукт по указанному id не найден"}
-                });
-            }
-            else
-            {
-                return Ok(new ResponseServer
+                })
+                : Ok(new ResponseServer
                 {
                     StatusCode = HttpStatusCode.OK,
                     Result = product
                 });
-            }            
         }
 
         [HttpPost]
@@ -68,14 +63,14 @@ namespace Api.Controller
             {
                 if (ModelState.IsValid)
                 {
-                    if (productCreateDto.Image == null 
+                    if (productCreateDto.Image == null
                     || productCreateDto.Image.Length == 0)
                     {
                         return BadRequest(new ResponseServer
                         {
                             StatusCode = HttpStatusCode.BadRequest,
                             IsSuccess = false,
-                            ErrorMessages = {"Image не может быть пустым"}
+                            ErrorMessages = { "Image не может быть пустым" }
                         });
                     }
                     else
@@ -88,7 +83,7 @@ namespace Api.Controller
                             Category = productCreateDto.Category,
                             Price = productCreateDto.Price,
                             Image = $"https://placehold.co/250"
-                        }; 
+                        };
 
                         await DbContext.Products.AddAsync(item);
                         await DbContext.SaveChangesAsync();
@@ -96,31 +91,31 @@ namespace Api.Controller
                         ResponseServer response = new()
                         {
                             StatusCode = HttpStatusCode.Created,
-                            Result = item  
+                            Result = item
                         };
 
-                        return CreatedAtRoute(nameof(GetProductsById), new{id=item.Id}, response);
+                        return CreatedAtRoute(nameof(GetProductsById), new { id = item.Id }, response);
                     }
-                }                
+                }
                 else
                 {
                     return BadRequest(new ResponseServer
                     {
-                       IsSuccess = false,
-                       StatusCode = HttpStatusCode.BadRequest ,
-                       ErrorMessages={"Модель данных не подходит"}
+                        IsSuccess = false,
+                        StatusCode = HttpStatusCode.BadRequest,
+                        ErrorMessages = { "Модель данных не подходит" }
                     });
                 }
-                
+
             }
             catch (Exception ex)
             {
                 return BadRequest(new ResponseServer
-                    {
-                       IsSuccess = false,
-                       StatusCode = HttpStatusCode.BadRequest ,
-                       ErrorMessages={"что-то поломалось", ex.Message}
-                    });
+                {
+                    IsSuccess = false,
+                    StatusCode = HttpStatusCode.BadRequest,
+                    ErrorMessages = { "что-то поломалось", ex.Message }
+                });
             }
         }
 
@@ -137,9 +132,9 @@ namespace Api.Controller
                     {
                         return BadRequest(new ResponseServer
                         {
-                        IsSuccess = false,
-                        StatusCode = HttpStatusCode.BadRequest,
-                        ErrorMessages={"Несоответствие модели данных"}
+                            IsSuccess = false,
+                            StatusCode = HttpStatusCode.BadRequest,
+                            ErrorMessages = { "Несоответствие модели данных" }
                         });
                     }
                     else
@@ -153,9 +148,9 @@ namespace Api.Controller
                             {
                                 IsSuccess = false,
                                 StatusCode = HttpStatusCode.NotFound,
-                                ErrorMessages={"Продукт с таким id не найден"}
+                                ErrorMessages = { "Продукт с таким id не найден" }
                             });
-                        }   
+                        }
 
                         productFromDb.Name = productUpdateDto.Name;
                         productFromDb.Description = productUpdateDto.Description;
@@ -163,7 +158,7 @@ namespace Api.Controller
                         productFromDb.Category = productUpdateDto.Category;
                         productFromDb.Price = productUpdateDto.Price;
 
-                        if (productUpdateDto.Image != null 
+                        if (productUpdateDto.Image != null
                             && productUpdateDto.Image.Length > 0)
                         {
                             productFromDb.Image = $"https://placehold.co/300";
@@ -177,26 +172,26 @@ namespace Api.Controller
                             StatusCode = HttpStatusCode.OK,
                             Result = productFromDb
                         });
-                    }                    
+                    }
                 }
                 else
                 {
                     return BadRequest(new ResponseServer
-                        {
+                    {
                         IsSuccess = false,
                         StatusCode = HttpStatusCode.BadRequest,
-                        ErrorMessages={"Модель не подходит"}
-                        });
+                        ErrorMessages = { "Модель не подходит" }
+                    });
                 }
             }
             catch (Exception ex)
             {
                 return BadRequest(new ResponseServer
                 {
-                        IsSuccess = false,
-                        StatusCode = HttpStatusCode.BadRequest,
-                        ErrorMessages={"Что-то пошло не так", ex.Message}
-                        });       
+                    IsSuccess = false,
+                    StatusCode = HttpStatusCode.BadRequest,
+                    ErrorMessages = { "Что-то пошло не так", ex.Message }
+                });
             }
         }
 
@@ -211,21 +206,21 @@ namespace Api.Controller
                     {
                         IsSuccess = false,
                         StatusCode = HttpStatusCode.BadRequest,
-                        ErrorMessages={"Неверный id"}
-                    });                        
+                        ErrorMessages = { "Неверный id" }
+                    });
                 }
-                    Product productFromDb = await DbContext
-                            .Products.FindAsync(id);
-                    if (productFromDb == null)
+                Product productFromDb = await DbContext
+                        .Products.FindAsync(id);
+                if (productFromDb == null)
+                {
+                    return NotFound(new ResponseServer
                     {
-                        return NotFound(new ResponseServer
-                                {
-                                    IsSuccess = false,
-                                    StatusCode = HttpStatusCode.NotFound,
-                                    ErrorMessages={"Продукт по указанному id не найден"}
-                                });
-                    }        
-                   DbContext.Products.Remove(productFromDb);
+                        IsSuccess = false,
+                        StatusCode = HttpStatusCode.NotFound,
+                        ErrorMessages = { "Продукт по указанному id не найден" }
+                    });
+                }
+                DbContext.Products.Remove(productFromDb);
                 await DbContext.SaveChangesAsync();
 
                 return Ok(new ResponseServer
@@ -240,11 +235,28 @@ namespace Api.Controller
                 return BadRequest(new ResponseServer
                 {
                     IsSuccess = false,
-                        StatusCode = HttpStatusCode.BadRequest,
-                        ErrorMessages={"Всё плохо", ex.Message}
-                        });    
+                    StatusCode = HttpStatusCode.BadRequest,
+                    ErrorMessages = { "Всё плохо", ex.Message }
+                });
             }
-            
+
         }
+
+        [HttpGet]
+        public async Task<IActionResult> FetchProductsWithPagination(
+            int skip = 0, int take = 5)
+        {
+            var products = await DbContext.Products
+                .Skip(skip)
+                .Take(take)
+                .ToListAsync();
+
+            return Ok(new ResponseServer
+            {
+                StatusCode = HttpStatusCode.OK,
+                Result = products
+            });
+        }
+
     }
 }

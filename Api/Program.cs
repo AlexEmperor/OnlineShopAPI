@@ -14,6 +14,7 @@ builder.Services.AddAutentificationConfig(builder.Configuration);
 builder.Services.AddCors();
 builder.Services.AddShoppingCartService();
 builder.Services.AddOrdersService();
+builder.Services.AddPaymentService();
 
 var app = builder.Build();
 app.MapControllers();

@@ -49,10 +49,66 @@ namespace Api.Service
             return order;
         }
 
-        public async Task<OrderHeader> GetOrderById(int id)
+        public async Task<OrderHeader> GetOrderByIdAsync(int id)
         {
-            return await dbContext.OrderHeaders.Include(items => items.OrderDetailItems)
-                .ThenInclude(x => x.Product).FirstOrDefaultAsync(u => u.OrderHeaderId == id);
+            return await dbContext
+                .OrderHeaders
+                .Include(items => items.OrderDetailItems)
+                .ThenInclude(x => x.Product)
+                .FirstOrDefaultAsync(u => u.OrderHeaderId == id);
+        }
+
+        public async Task<IEnumerable<OrderHeader>> GetOrderByUserIdAsync(string userId)
+        {
+            var query = dbContext
+                .OrderHeaders
+                .Include(items => items.OrderDetailItems)
+                .ThenInclude(x => x.Product)
+                .OrderByDescending(u => u.AppUserId);
+
+            return !string.IsNullOrEmpty(userId)
+                ? await query
+                    .Where(u => u.AppUserId == userId)
+                    .ToListAsync()
+                : await query.ToListAsync();
+        }
+
+
+        public async Task<bool> UpdateOrderHeaderAsync(int id, OrderHeaderUpdateDto orderHeaderUpdateDto)
+        {
+            if (orderHeaderUpdateDto == null
+                || orderHeaderUpdateDto.OrderHeaderId != id)
+            {
+                return false;
+            }
+
+            var orderHeaderFromDb = await dbContext
+                .OrderHeaders
+                .FirstOrDefaultAsync(u => u.OrderHeaderId != id);
+
+            if (orderHeaderFromDb == null)
+            {
+                return false;
+            }
+
+            if (!string.IsNullOrEmpty(orderHeaderFromDb.CustomerName))
+            {
+                orderHeaderFromDb.CustomerName = orderHeaderUpdateDto.CustomerName;
+            }
+
+            if (!string.IsNullOrEmpty(orderHeaderFromDb.CustomerEmail))
+            {
+                orderHeaderFromDb.CustomerEmail = orderHeaderUpdateDto.CustomerEmail;
+            }
+            if (!string.IsNullOrEmpty(orderHeaderFromDb.Status))
+            {
+                orderHeaderFromDb.Status = orderHeaderUpdateDto.Status;
+            }
+
+            await dbContext.SaveChangesAsync();
+
+            return true;
+
         }
 
     }
